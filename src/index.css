@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --salon-bg: #0A090A;
+    --salon-card: #141214;
+    --salon-card-hover: #1D1A1D;
+    --salon-border: rgba(212, 175, 55, 0.22);
+    --salon-border-hover: rgba(243, 229, 171, 0.5);
+    
+    --gold-primary: #D4AF37;
+    --gold-bright: #F3E5AB;
+    --gold-warm: #C5A059;
+    --gold-muted: #8E773E;
+    
+    --text-white: #FAF7F2;
+    --text-ivory: #EBE4D8;
+    --text-muted: #A3969B;
+    --text-dim: #6E6267;
+    
+    --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Outfit', 'Space Grotesk', sans-serif;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: var(--font-editorial) !important;
+    letter-spacing: -0.01em;
+  }
+
+  .font-heading {
+    font-family: var(--font-display) !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--salon-bg);
+    color: var(--text-white);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--salon-bg);
+    color: var(--text-white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Custom Gold Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0A090A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2428;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* Glass Panels */
+.glass-salon {
+  background: rgba(18, 15, 17, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--salon-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+.glass-salon-gold {
+  background: linear-gradient(145deg, rgba(28, 24, 27, 0.85) 0%, rgba(16, 13, 15, 0.92) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--salon-border);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.85),
+    0 0 25px rgba(212, 175, 55, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-salon-gold:hover {
+  border-color: var(--salon-border-hover);
+  box-shadow: 
+    0 35px 70px rgba(0, 0, 0, 0.95),
+    0 0 40px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Luxury Shimmer Text */
+.shimmer-gold-text {
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #F3E5AB 25%,
+    #FFFFFF 50%,
+    #F3E5AB 75%,
+    #D4AF37 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: goldShine 5s linear infinite;
+}
+
+@keyframes goldShine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* 3D Perspective Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Container safety */
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Subtle Pulse for Hotspots */
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(212, 175, 55, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: hotspotPulse 2.5s infinite;
+}
