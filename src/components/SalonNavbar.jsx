@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, Calendar, Menu, X, MapPin, Sparkles, Scissors } from 'lucide-react';
+import { Phone, Calendar, Menu, X, MessageCircle, Scissors } from 'lucide-react';
 
 export default function SalonNavbar({ onOpenBookingModal }) {
   const [scrolled, setScrolled] = useState(false);
@@ -7,26 +7,24 @@ export default function SalonNavbar({ onOpenBookingModal }) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+      setScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'Entrance 3D', href: '#entrance' },
-    { name: 'Services', href: '#services' },
-    { name: 'Why PS Salon', href: '#why-us' },
+    { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Gallery', href: '#gallery' },
+    { name: 'Services', href: '#services' },
     { name: 'Reviews', href: '#reviews' },
-    { name: 'Location', href: '#location' },
+    { name: 'Location & Contact', href: '#location' },
   ];
 
   const handleNavClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    if (href === '#entrance') {
+    if (href === '#home') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -39,18 +37,18 @@ export default function SalonNavbar({ onOpenBookingModal }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'bg-[#0A090A]/90 backdrop-blur-xl border-b border-[#D4AF37]/20 py-3 shadow-2xl shadow-black/80'
-            : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5'
+            ? 'bg-[#0A090A]/95 backdrop-blur-xl border-b border-[#D4AF37]/20 py-3 shadow-2xl shadow-black/80'
+            : 'bg-gradient-to-b from-black/90 via-black/50 to-transparent py-4'
         }`}
       >
         <div className="site-container flex items-center justify-between">
           
           {/* Brand Logo */}
           <a
-            href="#entrance"
-            onClick={(e) => handleNavClick(e, '#entrance')}
+            href="#home"
+            onClick={(e) => handleNavClick(e, '#home')}
             className="flex items-center gap-3 group"
           >
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D4AF37] via-[#F3E5AB] to-[#C5A059] flex items-center justify-center font-serif-luxury font-bold text-lg text-black shadow-lg shadow-[#D4AF37]/25 group-hover:scale-105 transition-transform">
@@ -61,13 +59,13 @@ export default function SalonNavbar({ onOpenBookingModal }) {
                 PS UNISEX SALON
               </span>
               <span className="font-mono text-[9px] text-[#D4AF37] tracking-widest uppercase mt-0.5">
-                Allipuram • Andhra Pradesh
+                Mile Centre • Allipuram
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -84,16 +82,18 @@ export default function SalonNavbar({ onOpenBookingModal }) {
           {/* CTA Actions */}
           <div className="hidden sm:flex items-center gap-3">
             <a
-              href="tel:+919440906313"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 hover:bg-[#1C181B] text-white border border-white/15 text-xs font-mono font-medium transition-all hover:border-[#D4AF37]/50"
+              href="https://wa.me/919440906313?text=Hi%20PS%20Unisex%20Salon,%20I%20would%20like%20to%20plan%20a%20visit."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-black border border-[#25D366]/30 text-xs font-mono font-bold transition-all"
             >
-              <Phone size={13} className="text-[#D4AF37]" />
-              <span>+91 94409 06313</span>
+              <MessageCircle size={14} />
+              <span>WhatsApp</span>
             </a>
 
             <button
               onClick={onOpenBookingModal}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] hover:from-[#F3E5AB] hover:to-[#D4AF37] text-black font-mono font-bold text-xs shadow-lg shadow-[#D4AF37]/30 transition-all hover:scale-105 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] hover:from-[#F3E5AB] hover:to-[#D4AF37] text-black font-mono font-bold text-xs shadow-lg shadow-[#D4AF37]/30 transition-all hover:scale-105 cursor-pointer"
             >
               <Calendar size={13} className="stroke-[2.5]" />
               <span>BOOK VISIT</span>
@@ -101,10 +101,10 @@ export default function SalonNavbar({ onOpenBookingModal }) {
           </div>
 
           {/* Mobile Hamburger Toggle */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 md:hidden">
             <button
               onClick={onOpenBookingModal}
-              className="sm:hidden px-3.5 py-1.5 rounded-full bg-[#D4AF37] text-black font-mono font-bold text-[11px] cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[#D4AF37] text-black font-mono font-bold text-[11px] cursor-pointer"
             >
               BOOK
             </button>
@@ -122,10 +122,10 @@ export default function SalonNavbar({ onOpenBookingModal }) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#0A090A]/95 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 lg:hidden border-b border-[#D4AF37]/30">
+        <div className="fixed inset-0 z-40 bg-[#0A090A]/95 backdrop-blur-2xl flex flex-col justify-between p-6 pt-24 md:hidden border-b border-[#D4AF37]/30">
           <div className="space-y-4">
             <div className="text-[10px] font-mono text-[#D4AF37] uppercase tracking-widest border-b border-white/10 pb-2">
-              EXPLORE PS UNISEX SALON
+              PS UNISEX SALON • MENU
             </div>
             <div className="flex flex-col space-y-3">
               {navLinks.map((link) => (
@@ -142,6 +142,16 @@ export default function SalonNavbar({ onOpenBookingModal }) {
           </div>
 
           <div className="space-y-3 pt-6 border-t border-white/10">
+            <a
+              href="https://wa.me/919440906313?text=Hi%20PS%20Unisex%20Salon,%20I%20would%20like%20to%20plan%20a%20visit."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#25D366] font-mono text-sm font-bold text-black"
+            >
+              <MessageCircle size={17} />
+              <span>Chat on WhatsApp</span>
+            </a>
+
             <a
               href="tel:+919440906313"
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-white/5 border border-white/15 font-mono text-sm text-white"

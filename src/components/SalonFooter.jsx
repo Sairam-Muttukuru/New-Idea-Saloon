@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MapPin, Clock, ArrowUp, Sparkles, Star } from 'lucide-react';
+import { Phone, MapPin, Clock, ArrowUp, MessageCircle, Star } from 'lucide-react';
 
 export default function SalonFooter({ onOpenBookingModal }) {
   const scrollToTop = () => {
@@ -7,15 +7,15 @@ export default function SalonFooter({ onOpenBookingModal }) {
   };
 
   return (
-    <footer className="relative bg-[#060506] text-[#A3969B] pt-20 pb-24 border-t border-[#D4AF37]/20 overflow-hidden font-sans">
+    <footer className="relative bg-[#060506] text-[#A3969B] pt-16 pb-20 border-t border-[#D4AF37]/20 overflow-hidden font-sans">
       
       {/* Laser Champagne Glow Bar */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent shadow-[0_0_25px_#D4AF37]" />
 
       <div className="site-container relative z-10">
         
-        {/* Top 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/10">
+        {/* Top Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           
           {/* Brand Identity */}
           <div className="space-y-4">
@@ -28,22 +28,32 @@ export default function SalonFooter({ onOpenBookingModal }) {
                   PS UNISEX SALON
                 </span>
                 <span className="font-mono text-[9px] text-[#D4AF37] tracking-widest uppercase">
-                  BEAUTY & GROOMING • ALLIPURAM
+                  HAIR, BEAUTY & GROOMING
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-[#A3969B] leading-relaxed max-w-sm">
-              A modern, approachable unisex salon where customers can come for personalized hair styling, beauty therapies, and personal grooming.
+              A clean, modern unisex salon in Allipuram offering haircuts, hair spa, skin facials, beard styling, and personalized grooming.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex items-center gap-3">
               <button
                 onClick={() => onOpenBookingModal()}
-                className="px-5 py-2.5 rounded-full bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-mono font-bold text-xs shadow-lg shadow-[#D4AF37]/25 transition-transform hover:scale-105 cursor-pointer"
+                className="px-4 py-2 rounded-full bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-mono font-bold text-xs shadow-lg shadow-[#D4AF37]/25 transition-transform hover:scale-105 cursor-pointer"
               >
-                Plan Your Visit
+                Book Visit
               </button>
+
+              <a
+                href="https://wa.me/919440906313?text=Hi%20PS%20Unisex%20Salon,%20I%20would%20like%20to%20plan%20a%20visit."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-black border border-[#25D366]/40 font-mono font-bold text-xs transition-colors inline-flex items-center gap-1.5"
+              >
+                <MessageCircle size={14} />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
 
@@ -51,35 +61,32 @@ export default function SalonFooter({ onOpenBookingModal }) {
           <div>
             <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-              <span>Explore Salon</span>
+              <span>Quick Links</span>
             </h4>
             <ul className="space-y-2.5 text-xs font-mono">
               <li>
-                <a href="#entrance" className="hover:text-white transition-colors">3D Walk-In Experience</a>
+                <a href="#home" className="hover:text-white transition-colors">Home Carousel</a>
               </li>
               <li>
-                <a href="#services" className="hover:text-white transition-colors">Hair & Styling Menu</a>
+                <a href="#about" className="hover:text-white transition-colors">About Our Salon</a>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-white transition-colors">Why Choose PS Salon</a>
+                <a href="#services" className="hover:text-white transition-colors">Services & Pricing</a>
               </li>
               <li>
-                <a href="#about" className="hover:text-white transition-colors">About Our Space</a>
+                <a href="#reviews" className="hover:text-white transition-colors">Customer Reviews</a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-white transition-colors">Visual Gallery</a>
-              </li>
-              <li>
-                <a href="#location" className="hover:text-white transition-colors">Find Our Address</a>
+                <a href="#location" className="hover:text-white transition-colors">Location & Contact</a>
               </li>
             </ul>
           </div>
 
-          {/* Location & Contact */}
+          {/* Location & Contact Details */}
           <div>
             <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F3E5AB]" />
-              <span>Salon Location</span>
+              <span>Contact & Location</span>
             </h4>
             <div className="space-y-3 text-xs font-mono">
               <div className="flex items-start gap-2.5">
@@ -96,18 +103,18 @@ export default function SalonFooter({ onOpenBookingModal }) {
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock size={15} className="text-[#D4AF37] shrink-0 mt-0.5" />
-                <span>Call ahead to confirm immediate slot</span>
+                <span>Open Daily • Walk-ins & Bookings</span>
               </div>
             </div>
           </div>
 
-          {/* Trust Proof */}
+          {/* Rating & Trust Card */}
           <div>
             <h4 className="font-mono text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
-              <span>Verified Rating</span>
+              <span>Customer Rating</span>
             </h4>
-            <div className="p-5 rounded-3xl bg-[#141113] border border-[#D4AF37]/25 space-y-2">
+            <div className="p-5 rounded-2xl bg-[#141113] border border-[#D4AF37]/25 space-y-2">
               <div className="flex items-center gap-1 text-[#D4AF37]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} size={15} className="fill-[#D4AF37] stroke-[#D4AF37]" />
@@ -116,25 +123,25 @@ export default function SalonFooter({ onOpenBookingModal }) {
               <div className="font-serif-luxury text-base font-bold text-white">
                 5.0 / 5.0 Rating
               </div>
-              <div className="text-[10px] font-mono text-[#A3969B]">
-                Based on authentic customer reviews
+              <div className="text-[11px] font-mono text-[#A3969B]">
+                Trusted by customers across Allipuram & Nellore
               </div>
             </div>
           </div>
 
         </div>
 
-        {/* Bottom Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+        {/* Bottom Bar */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
           <div className="text-[#A3969B]">
-            © {new Date().getFullYear()} <strong className="text-white font-semibold">PS UNISEX SALON</strong>. All rights reserved. Mile Centre, Allipuram.
+            © {new Date().getFullYear()} <strong className="text-white font-semibold">PS UNISEX SALON</strong>. Mile Centre, Allipuram.
           </div>
 
           <button
             onClick={scrollToTop}
             className="flex items-center gap-2 text-[#A3969B] hover:text-[#F3E5AB] transition-colors cursor-pointer"
           >
-            <span>RETURN TO ENTRANCE</span>
+            <span>BACK TO TOP</span>
             <ArrowUp size={14} />
           </button>
         </div>
